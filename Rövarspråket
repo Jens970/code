@@ -1,0 +1,55 @@
+KONSONANTER = "bcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ"
+
+def till_rovarspraket(text):
+    """Översätter vanlig svensk text till rövarspråket."""
+    resultat = ""
+    for bokstav in text:
+        if bokstav in KONSONANTER:
+            resultat += bokstav + "o" + bokstav.lower()
+        else:
+            resultat += bokstav
+    return resultat
+
+def fran_rovarspraket(text):
+    """Översätter text från rövarspråket tillbaka till vanlig svenska."""
+    resultat = ""
+    i = 0
+    while i < len(text):
+        bokstav = text[i]
+        resultat += bokstav
+        
+        
+        if bokstav in KONSONANTER:
+            i += 3
+        else:
+            i += 1
+            
+    return resultat
+
+def huvudprogram():
+    """Hanterar menyn och användarens inmatning."""
+    while True:
+        print("\n--- Rövarspråksöversättare ---")
+        print("1. Svenska -> Rövarspråket")
+        print("2. Rövarspråket -> Svenska")
+        print("3. Avsluta")
+        
+        val = input("Välj ett alternativ (1-3): ")
+        
+        if val == "1":
+            text = input("Skriv texten på svenska: ")
+            oversatt = till_rovarspraket(text)
+            print("På rövarspråket:", oversatt)
+            
+        elif val == "2":
+            text = input("Skriv texten på rövarspråket: ")
+            oversatt = fran_rovarspraket(text)
+            print("På svenska:", oversatt)
+            
+        elif val == "3":
+            print("Avslutar protgrammet, Tjenixen!")    
+        else:
+            print("Ogiltigt val, try again later.")
+
+if __name__ == "__main__":
+    huvudprogram()
