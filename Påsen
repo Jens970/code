@@ -1,0 +1,44 @@
+påse = []
+
+
+while True:
+    print("\n--- MIN PÅSE ---")
+    print("[V] Visa innehållet i påsen")
+    print("[S] Spara något i påsen")
+    print("[F] Leta efter något i påsen")
+    print("[Q] Avsluta")
+
+    val = input("Välj ett alternativ: ").upper()
+
+    
+    if val == "V":
+        if len(påse) == 0:
+            print("Påsen är tom.")
+        else:
+            print("Det finns följande saker i påsen:")
+            for sak in påse:
+                print(sak)
+
+    
+    elif val == "S":
+        sak = input("Vad vill du lägga i påsen? ")
+        påse.append(sak)
+        print(sak, "har lagts i påsen.")
+
+    
+    elif val == "F":
+        sök = input("Vad letar du efter? ")
+
+        if sök in påse:
+            print(sök, "finns i påsen!")
+        else:
+            print(sök, "finns inte i påsen.")
+
+    
+    elif val == "Q":
+        print("Programmet avslutas.")
+        break
+    else:
+        print("Ogiltigt val. Försök igen.")
+
+    
