@@ -1,6 +1,6 @@
 KONSONANTER = "bcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ"
 
-def till_rovarspraket(text):
+def till_rövarspråket(text):                                        
     """Översätter vanlig svensk text till rövarspråket."""
     resultat = ""
     for bokstav in text:
@@ -10,7 +10,7 @@ def till_rovarspraket(text):
             resultat += bokstav
     return resultat
 
-def fran_rovarspraket(text):
+def från_rövarspraket(text):
     """Översätter text från rövarspråket tillbaka till vanlig svenska."""
     resultat = ""
     i = 0
@@ -38,16 +38,19 @@ def huvudprogram():
         
         if val == "1":
             text = input("Skriv texten på svenska: ")
-            oversatt = till_rovarspraket(text)
+            oversatt = till_rövarspråket(text)
             print("På rövarspråket:", oversatt)
             
         elif val == "2":
             text = input("Skriv texten på rövarspråket: ")
-            oversatt = fran_rovarspraket(text)
+            def från_rövarspråket(text):
+                ...
+
+            oversatt = från_rövarspråket(text)
             print("På svenska:", oversatt)
             
         elif val == "3":
-            print("Avslutar protgrammet, Tjenixen!")    
+            print("Avslutar programmet, Tjenixen!")    
         else:
             print("Ogiltigt val, try again later.")
 
